@@ -249,7 +249,7 @@
       sb.disabled = true; msg.className = "fp-msg"; msg.textContent = "";
       api("/forum/reply", { body: { thread_id: tid, text: tx.value } }).then(function (d) {
         sb.disabled = false;
-        if (d && d.ok) { location.href = url({ t: tid, page: Math.max(pages, d.pages || pages) }) + "#kraj"; return; }
+        if (d && d.ok) { location.href = url({ t: tid, page: pages }); return; }
         msg.textContent = (d && d.error) || "Nije uspjelo.";
       });
     });
