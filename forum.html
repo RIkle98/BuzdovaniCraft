@@ -19,63 +19,91 @@
       radial-gradient(55% 45% at 85% 10%, rgba(232,144,58,.13), transparent 70%),
       radial-gradient(45% 40% at 5% 95%, rgba(232,144,58,.07), transparent 70%);
   }
-  .fp-wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 110px 28px 60px; }
-  .fp-tag { display: inline-block; padding: 6px 14px; margin-bottom: 18px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ember); border: 1px solid var(--line); border-radius: 999px; }
-  .fp-title { font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.08; overflow-wrap: anywhere; }
-  .fp-title span { color: var(--ember); }
-  .fp-crumbs { margin: 14px 0 26px; font-size: 15px; color: var(--muted); }
-  .fp-crumbs a { color: var(--ember); }
+  .fp-wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 104px 24px 70px; font-family: "Barlow", system-ui, sans-serif; }
+  .fp-crumbs { margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+  .fp-crumbs a { color: var(--ember); font-weight: 500; }
   .fp-crumbs a:hover { text-decoration: underline; }
+  .fp-title { font-family: "Barlow", system-ui, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .fp-lead { margin: 6px 0 26px; font-size: 16px; color: var(--muted); }
 
-  .fp-list { display: grid; gap: 12px; }
-  .fp-group { margin: 30px 0 12px; font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 700; font-size: 28px; color: var(--ember); }
-  .fp-group:first-child { margin-top: 0; }
-  .fp-item { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px 22px; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 14px; transition: border-color .25s, transform .25s; }
-  a.fp-item:hover { border-color: var(--ember); transform: translateY(-2px); }
-  .fp-name { font-family: "DotGothic16", "Pixelify Sans", system-ui, sans-serif; font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
-  .fp-sub { margin-top: 2px; font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
-  .fp-stat { text-align: right; font-size: 14px; color: var(--muted); line-height: 1.3; white-space: nowrap; }
-  .fp-stat b { display: block; font-size: 22px; font-weight: 600; color: var(--ember); }
-  .fp-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; font-family: "Barlow", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--ember); border-radius: 999px; color: var(--ember); vertical-align: middle; }
+  /* izbor servera */
+  .fp-servers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 30px; }
+  .fp-srv { display: flex; gap: 18px; align-items: center; padding: 20px 22px; background: var(--ink-soft); border: 1px solid var(--line); border-left: 3px solid var(--ember); border-radius: 6px; transition: background .2s, border-color .2s; }
+  .fp-srv:hover { border-color: var(--ember); background: rgba(232,144,58,.06); }
+  .fp-srv .ico { flex: none; display: grid; place-items: center; width: 54px; height: 54px; font-size: 24px; font-weight: 700; color: var(--ember); border: 1px solid var(--line); border-radius: 6px; background: rgba(128,128,128,.07); }
+  .fp-srv h3 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .fp-srv p { margin-top: 2px; font-size: 15px; color: var(--muted); }
+  .fp-srv small { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+  .fp-srv small b { color: var(--text); font-weight: 600; }
+
+  /* tabela */
+  .fp-panel { margin-bottom: 26px; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .fp-ph { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 20px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ember); background: rgba(128,128,128,.08); border-bottom: 1px solid var(--line); }
+  .fp-ph span:last-child { color: var(--muted); font-weight: 500; letter-spacing: .04em; }
+  .fp-row { display: grid; align-items: center; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); transition: background .15s; }
+  .fp-row:last-child { border-bottom: 0; }
+  a.fp-row:hover { background: rgba(232,144,58,.07); }
+  .fp-row.sec { grid-template-columns: 44px 1fr 110px; }
+  .fp-row.thr { grid-template-columns: 1fr 90px 150px; }
+  .fp-sico { display: grid; place-items: center; width: 40px; height: 40px; color: var(--ember); border: 1px solid var(--line); border-radius: 6px; background: rgba(128,128,128,.07); }
+  .fp-sico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fp-rt { font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .fp-rs { margin-top: 1px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .fp-num { text-align: center; line-height: 1.2; }
+  .fp-num b { display: block; font-size: 18px; font-weight: 600; }
+  .fp-num span { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .fp-last { font-size: 14px; color: var(--muted); line-height: 1.3; }
+  .fp-badge { display: inline-block; margin-left: 8px; padding: 1px 7px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--ember); border-radius: 3px; color: var(--ember); vertical-align: middle; }
   .fp-empty { padding: 34px 10px; text-align: center; color: var(--muted); }
 
-  .fp-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-  .fp-btn { font: inherit; font-weight: 600; font-size: 16px; padding: 9px 20px; cursor: pointer; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s, color .2s; }
+  .fp-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .fp-btn { font: inherit; font-weight: 600; font-size: 15px; padding: 9px 18px; cursor: pointer; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 5px; transition: border-color .2s, color .2s; }
   .fp-btn:hover { border-color: var(--ember); color: var(--ember); }
   .fp-btn.primary { background: var(--ember); border-color: var(--ember); color: #1a1209; }
   .fp-btn.primary:hover { color: #1a1209; filter: brightness(1.1); }
   .fp-btn.danger:hover { border-color: #e05a4f; color: #e05a4f; }
   .fp-btn:disabled { opacity: .5; cursor: default; }
+  .fp-acts { display: flex; gap: 8px; }
+  .fp-lead { min-height: 0; }
+  .fp-title { margin-bottom: 14px; }
+  .fp-lead:not([style*="none"]) { margin-top: -8px; }
+  .fp-form .fp-btn { justify-self: start; }
+  .fp-acts .fp-btn { padding: 4px 12px; font-size: 13px; }
 
-  .fp-post { padding: 18px 22px; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 14px; }
-  .fp-post.first { border-color: rgba(232,144,58,.5); }
-  .fp-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
-  .fp-meta .nick { font-size: 17px; font-weight: 600; color: var(--text); }
-  .fp-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 18px; line-height: 1.55; -webkit-user-select: text; user-select: text; }
+  /* objave */
+  .fp-post { display: grid; grid-template-columns: 170px 1fr; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 14px; overflow: hidden; }
+  .fp-author { padding: 18px 14px; text-align: center; background: rgba(128,128,128,.07); border-right: 1px solid var(--line); }
+  .fp-avatar { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 10px; font-size: 28px; font-weight: 700; color: #1a1209; background: var(--ember); border-radius: 6px; }
+  .fp-author .nick { font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+  .fp-author .fp-badge { margin: 6px 0 0; }
+  .fp-body { display: flex; flex-direction: column; min-width: 0; }
+  .fp-meta { padding: 9px 20px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .fp-text { flex: 1; padding: 18px 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 17px; line-height: 1.6; }
   .fp-text, .fp-text * { -webkit-user-select: text; user-select: text; }
-  .fp-acts { margin-top: 12px; display: flex; gap: 8px; }
-  .fp-acts .fp-btn { padding: 5px 14px; font-size: 14px; }
+  .fp-foot { padding: 0 20px 14px; }
 
-  .fp-form { display: grid; gap: 12px; margin-top: 22px; padding: 20px 22px; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 14px; }
-  .fp-form h3 { font-family: "DotGothic16", "Pixelify Sans", sans-serif; font-weight: 400; font-size: 22px; }
-  .fp-form input, .fp-form textarea { font: inherit; font-size: 17px; width: 100%; padding: 10px 14px; color: var(--text); background: var(--ink); border: 1px solid var(--line); border-radius: 8px; -webkit-user-select: text; user-select: text; }
-  .fp-form textarea { min-height: 140px; resize: vertical; }
+  .fp-form { display: grid; gap: 12px; margin: 0 0 18px; padding: 18px 20px; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 6px; }
+  .fp-form h3 { font-size: 18px; font-weight: 700; }
+  .fp-form input, .fp-form textarea { font: inherit; font-size: 16px; width: 100%; padding: 10px 14px; color: var(--text); background: var(--ink); border: 1px solid var(--line); border-radius: 5px; -webkit-user-select: text; user-select: text; }
+  .fp-form textarea { min-height: 150px; resize: vertical; }
   .fp-form input:focus, .fp-form textarea:focus { outline: 2px solid var(--ember); outline-offset: 1px; }
-  .fp-msg { min-height: 1.4em; font-size: 15px; color: #e05a4f; }
-  .fp-msg.ok { color: var(--ember); }
-  .fp-login { margin-top: 22px; padding: 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; }
+  .fp-msg { min-height: 1.3em; font-size: 14px; color: #e05a4f; }
+  .fp-login { margin-top: 14px; padding: 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; }
   .fp-login a { color: var(--ember); cursor: pointer; font-weight: 600; }
+  .fp-pages { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
 
-  .fp-pages { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 22px; color: var(--muted); font-size: 15px; }
-
-  @media (max-width: 560px) {
-    .fp-wrap { padding: 120px 16px 50px; }
-    .fp-item { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
-    .fp-stat { text-align: left; }
-    .fp-stat b { display: inline; margin-right: 6px; font-size: 18px; }
-    .fp-name { font-size: 21px; }
-    .fp-post { padding: 14px 16px; }
+  @media (max-width: 760px) {
+    .fp-servers { grid-template-columns: 1fr; }
+    .fp-row.thr { grid-template-columns: 1fr 64px; }
+    .fp-row.thr .fp-last { display: none; }
+    .fp-row.sec { grid-template-columns: 40px 1fr; }
+    .fp-row.sec .fp-num { display: none; }
+    .fp-post { grid-template-columns: 1fr; }
+    .fp-author { display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-align: left; border-right: 0; border-bottom: 1px solid var(--line); }
+    .fp-avatar { width: 40px; height: 40px; margin: 0; font-size: 18px; }
+    .fp-author .fp-badge { margin: 0; }
   }
+  @media (max-width: 560px) { .fp-wrap { padding: 120px 14px 50px; } }
 </style>
 </head>
 <body>
@@ -101,9 +129,9 @@
 
 <main class="fp">
   <div class="fp-wrap">
-    <span class="fp-tag">Zajednica</span>
-    <h1 class="fp-title" id="fTitle">Forum</h1>
     <div class="fp-crumbs" id="fCrumbs"></div>
+    <h1 class="fp-title" id="fTitle">Forum</h1>
+    <p class="fp-lead" id="fLead"></p>
     <div id="fView"></div>
   </div>
 </main>
