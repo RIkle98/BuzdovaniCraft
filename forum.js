@@ -11,6 +11,9 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  var GROUPS = { hub: "Hub", kitpvp: "KitPvP", factions: "Factions", prison: "Prison" };
+  function grpOf(slug) { var k = String(slug).split("-")[0]; return GROUPS[k] || null; }
+  function fullName(slug, name) { var g = grpOf(slug); return g ? g + " \u2013 " + name : name; }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
   function qs() {
     var o = {};
@@ -86,24 +89,32 @@
     api("/forum/categories").then(function (d) {
       if (!d || !d.ok) return fail(d);
       clear(view);
-      var list = el("div", "fp-list");
-      d.items.forEach(function (c) {
-        var a = el("a", "fp-item");
-        a.href = url({ cat: c.slug });
-        var l = el("div");
-        var n = el("div", "fp-name", c.name);
-        if (c.admin_only) n.appendChild(el("span", "fp-badge", "Služba"));
-        l.appendChild(n);
-        l.appendChild(el("div", "fp-sub", c.descr || ""));
-        var s = el("div", "fp-stat");
-        s.appendChild(el("b", null, String(c.threads)));
-        s.appendChild(document.createTextNode("tema"));
-        if (c.last) s.appendChild(el("div", null, "posljednje: " + c.last));
-        a.appendChild(l); a.appendChild(s);
-        list.appendChild(a);
+      var order = [null, "Hub", "KitPvP", "Factions", "Prison"];
+      var by = {};
+      d.items.forEach(function (c) { var g = grpOf(c.slug) || ""; (by[g] = by[g] || []).push(c); });
+      order.forEach(function (gname) {
+        var items = by[gname || ""];
+        if (!items) return;
+        view.appendChild(el("h2", "fp-group", gname || "Opšte"));
+        var list = el("div", "fp-list");
+        items.forEach(function (c) {
+          var a = el("a", "fp-item");
+          a.href = url({ cat: c.slug });
+          var l = el("div");
+          var n = el("div", "fp-name", c.name);
+          if (c.admin_only) n.appendChild(el("span", "fp-badge", "Služba"));
+          l.appendChild(n);
+          l.appendChild(el("div", "fp-sub", c.descr || ""));
+          var s = el("div", "fp-stat");
+          s.appendChild(el("b", null, String(c.threads)));
+          s.appendChild(document.createTextNode("tema"));
+          if (c.last) s.appendChild(el("div", null, "posljednje: " + c.last));
+          a.appendChild(l); a.appendChild(s);
+          list.appendChild(a);
+        });
+        view.appendChild(list);
       });
-      if (!d.items.length) list.appendChild(el("div", "fp-empty", "Nema kategorija."));
-      view.appendChild(list);
+      if (!d.items.length) view.appendChild(el("div", "fp-empty", "Nema kategorija."));
     });
   }
 
@@ -111,7 +122,7 @@
   function showThreads(cat, page) {
     api("/forum/threads?cat=" + encodeURIComponent(cat) + "&page=" + page).then(function (d) {
       if (!d || !d.ok) return fail(d);
-      var cname = (d.cat && d.cat.name) || cat;
+      var cname = fullName(cat, (d.cat && d.cat.name) || cat);
       titleEl.textContent = cname;
       document.title = cname + " | Forum | Buzdovani Craft";
       setCrumbs([{ text: "Forum", href: "forum.html" }, { text: cname }]);
@@ -184,7 +195,7 @@
       var t = d.thread;
       titleEl.textContent = t.title;
       document.title = t.title + " | Forum | Buzdovani Craft";
-      setCrumbs([{ text: "Forum", href: "forum.html" }, { text: t.cat_name, href: url({ cat: t.cat_slug }) }, { text: t.title }]);
+      setCrumbs([{ text: "Forum", href: "forum.html" }, { text: fullName(t.cat_slug, t.cat_name), href: url({ cat: t.cat_slug }) }, { text: t.title }]);
       clear(view);
 
       if (viewer.admin) {
