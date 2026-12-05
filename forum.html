@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum | Buzdovani Craft</title>
+<meta name="description" content="Forum Buzdovani Craft servera: razgovor, prijedlozi, pomoć i prijave igrača.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DotGothic16&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="icon" type="image/png" href="image/favicon/favicon.png">
+<style>
+  .fp { position: relative; overflow: hidden; min-height: 100vh; }
+  .fp::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(55% 45% at 85% 10%, rgba(232,144,58,.13), transparent 70%),
+      radial-gradient(45% 40% at 5% 95%, rgba(232,144,58,.07), transparent 70%);
+  }
+  .fp-wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 110px 28px 60px; }
+  .fp-tag { display: inline-block; padding: 6px 14px; margin-bottom: 18px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ember); border: 1px solid var(--line); border-radius: 999px; }
+  .fp-title { font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.08; overflow-wrap: anywhere; }
+  .fp-title span { color: var(--ember); }
+  .fp-crumbs { margin: 14px 0 26px; font-size: 15px; color: var(--muted); }
+  .fp-crumbs a { color: var(--ember); }
+  .fp-crumbs a:hover { text-decoration: underline; }
+
+  .fp-list { display: grid; gap: 12px; }
+  .fp-item { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px 22px; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 14px; transition: border-color .25s, transform .25s; }
+  a.fp-item:hover { border-color: var(--ember); transform: translateY(-2px); }
+  .fp-name { font-family: "DotGothic16", "Pixelify Sans", system-ui, sans-serif; font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+  .fp-sub { margin-top: 2px; font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
+  .fp-stat { text-align: right; font-size: 14px; color: var(--muted); line-height: 1.3; white-space: nowrap; }
+  .fp-stat b { display: block; font-size: 22px; font-weight: 600; color: var(--ember); }
+  .fp-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; font-family: "Barlow", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--ember); border-radius: 999px; color: var(--ember); vertical-align: middle; }
+  .fp-empty { padding: 34px 10px; text-align: center; color: var(--muted); }
+
+  .fp-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .fp-btn { font: inherit; font-weight: 600; font-size: 16px; padding: 9px 20px; cursor: pointer; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s, color .2s; }
+  .fp-btn:hover { border-color: var(--ember); color: var(--ember); }
+  .fp-btn.primary { background: var(--ember); border-color: var(--ember); color: #1a1209; }
+  .fp-btn.primary:hover { color: #1a1209; filter: brightness(1.1); }
+  .fp-btn.danger:hover { border-color: #e05a4f; color: #e05a4f; }
+  .fp-btn:disabled { opacity: .5; cursor: default; }
+
+  .fp-post { padding: 18px 22px; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 14px; }
+  .fp-post.first { border-color: rgba(232,144,58,.5); }
+  .fp-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
+  .fp-meta .nick { font-size: 17px; font-weight: 600; color: var(--text); }
+  .fp-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 18px; line-height: 1.55; -webkit-user-select: text; user-select: text; }
+  .fp-text, .fp-text * { -webkit-user-select: text; user-select: text; }
+  .fp-acts { margin-top: 12px; display: flex; gap: 8px; }
+  .fp-acts .fp-btn { padding: 5px 14px; font-size: 14px; }
+
+  .fp-form { display: grid; gap: 12px; margin-top: 22px; padding: 20px 22px; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 14px; }
+  .fp-form h3 { font-family: "DotGothic16", "Pixelify Sans", sans-serif; font-weight: 400; font-size: 22px; }
+  .fp-form input, .fp-form textarea { font: inherit; font-size: 17px; width: 100%; padding: 10px 14px; color: var(--text); background: var(--ink); border: 1px solid var(--line); border-radius: 8px; -webkit-user-select: text; user-select: text; }
+  .fp-form textarea { min-height: 140px; resize: vertical; }
+  .fp-form input:focus, .fp-form textarea:focus { outline: 2px solid var(--ember); outline-offset: 1px; }
+  .fp-msg { min-height: 1.4em; font-size: 15px; color: #e05a4f; }
+  .fp-msg.ok { color: var(--ember); }
+  .fp-login { margin-top: 22px; padding: 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; }
+  .fp-login a { color: var(--ember); cursor: pointer; font-weight: 600; }
+
+  .fp-pages { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 22px; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 560px) {
+    .fp-wrap { padding: 120px 16px 50px; }
+    .fp-item { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
+    .fp-stat { text-align: left; }
+    .fp-stat b { display: inline; margin-right: 6px; font-size: 18px; }
+    .fp-name { font-size: 21px; }
+    .fp-post { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html">Početna</a>
+  <div class="dd">
+    <a href="#" class="dd-toggle">Rankovi &#9662;</a>
+    <div class="dd-menu">
+      <div class="dd-box">
+        <a href="#">Global</a>
+        <a href="#">KitPvP</a>
+        <a href="#">Factions</a>
+      </div>
+    </div>
+  </div>
+  <a href="https://discord.gg/TVOJ-DISCORD-LINK">Discord</a>
+  <a href="forum.html" class="active">Forum</a>
+  <a href="vote.html">Vote</a>
+  <a href="dosije.html">Dosije Službe</a>
+  <a href="launcher.html" class="nav-launcher">Buzz Launcher</a>
+</nav>
+
+<main class="fp">
+  <div class="fp-wrap">
+    <span class="fp-tag">Zajednica</span>
+    <h1 class="fp-title" id="fTitle">Forum</h1>
+    <div class="fp-crumbs" id="fCrumbs"></div>
+    <div id="fView"></div>
+  </div>
+</main>
+
+<script src="forum.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
