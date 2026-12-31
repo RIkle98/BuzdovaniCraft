@@ -10,7 +10,8 @@
     { k: "hub", name: "Hub", d: "Glavni lobby i sve opšte o serveru" },
     { k: "survival", name: "Survival", d: "Preživljavanje, zaštite i ekonomija" },
     { k: "kitpvp", name: "KitPvP", d: "Borbe, kitovi i arene" },
-    { k: "factions", name: "Factions", d: "Frakcije, ratovi i raid" }
+    { k: "factions", name: "Factions", d: "Frakcije, ratovi i raid" },
+    { k: "oneblock", name: "OneBlock", d: "Ostrva, blokovi i napredak" }
   ];
   var ICONS = {
     "opsta": ["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"],
