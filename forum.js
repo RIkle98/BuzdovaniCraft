@@ -8,9 +8,9 @@
 
   var SERVERS = [
     { k: "hub", name: "Hub", d: "Glavni lobby i sve opšte o serveru" },
+    { k: "survival", name: "Survival", d: "Preživljavanje, zaštite i ekonomija" },
     { k: "kitpvp", name: "KitPvP", d: "Borbe, kitovi i arene" },
-    { k: "factions", name: "Factions", d: "Frakcije, ratovi i raid" },
-    { k: "prison", name: "Prison", d: "Rudnici, rankovi i prestige" }
+    { k: "factions", name: "Factions", d: "Frakcije, ratovi i raid" }
   ];
   var ICONS = {
     "opsta": ["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"],
@@ -150,6 +150,7 @@
       var stat = {}, general = [];
       d.items.forEach(function (c) {
         var s = srvOf(c.slug);
+        if (/^prison-/.test(c.slug)) return; // Prison vise ne postoji
         if (!s) { general.push(c); return; }
         var o = stat[s.k] = stat[s.k] || { t: 0, n: 0 };
         o.t += c.threads; o.n += 1;
