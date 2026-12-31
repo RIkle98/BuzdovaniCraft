@@ -99,7 +99,7 @@ img { max-width: 100%; }
 .nav-logo img { display: block; width: auto; height: 44px; max-width: none; transition: transform .3s ease, filter .3s ease; }
 .nav-logo:hover img, .nav-logo:focus-visible img { transform: scale(1.05); filter: brightness(1.08) drop-shadow(0 0 9px rgba(255,170,60,.6)); }
 .nav-logo:active img { transform: scale(.98); }
-@media (min-width: 1400px) { .nav { top: 14px; } .nav-logo img { height: 66px; } }
+@media (min-width: 1400px) { .nav { top: 14px; } .fp .fp-wrap { padding-top: 124px; } .nav-logo img { height: 66px; } }
 @media (min-width: 801px) and (max-width: 1180px) {
   .nav > a.nav-logo { position: static; transform: none; }
   .nav-logo img { height: 40px; }
