@@ -92,7 +92,9 @@ img { max-width: 100%; }
 }
 
 /* Logo u meniju: cijeli lijevo na sirokom ekranu, samo buzdovan na uzem */
-.nav > a.nav-logo { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); opacity: 1; line-height: 0; cursor: pointer; }
+/* logo i nalog u liniji sa sadrzajem stranice (1160px), ne uz ivicu ekrana */
+@media (min-width: 1181px) { .nav .auth { right: max(28px, calc(50% - 580px)); } }
+.nav > a.nav-logo { position: absolute; left: max(28px, calc(50% - 580px)); top: 50%; transform: translateY(-50%); opacity: 1; line-height: 0; cursor: pointer; }
 .nav > a.nav-logo::after { display: none; }
 .nav-logo img { display: block; width: auto; height: 44px; max-width: none; transition: transform .3s ease, filter .3s ease; }
 .nav-logo:hover img, .nav-logo:focus-visible img { transform: scale(1.05); filter: brightness(1.08) drop-shadow(0 0 9px rgba(255,170,60,.6)); }
