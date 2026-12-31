@@ -97,11 +97,11 @@
         <span class="lp-tag">Besplatan launcher</span>
         <h1 class="lp-title">Buzz<br><span>Launcher</span></h1>
         <p class="lp-lead">Minecraft launcher kreiran od buzdovana za buzdovana. Jedan mali exe kojeg otvoriš i igraš, a kad izađe nova verzija, ažurira se jednim klikom.</p>
-        <a class="lp-dl" href="https://github.com/RIkle98/BuzdovaniCraft/releases/latest/download/BuzzLauncher.zip" id="lpDl">
+        <a class="lp-dl" href="https://github.com/RIkle98/BuzdovaniCraft/releases/latest/download/BuzzLauncher.exe" id="lpDl">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
           Skini Buzz Launcher
         </a>
-        <p class="lp-sub">Windows 10 i 11 &middot; zip sa jednim exe fajlom</p>
+        <p class="lp-sub">Windows 10 i 11 &middot; jedan exe, bez instalacije</p>
         <p class="lp-count" id="lpCount" hidden><b></b><span></span></p>
       </div>
 
@@ -137,7 +137,7 @@
 
 <script src="script.js"></script>
 <script>
-/* Broj preuzimanja: GitHub broji svako skidanje zipa iz izdanja, ovdje se samo saberu sva izdanja. */
+/* Broj preuzimanja: GitHub broji svako skidanje launchera iz izdanja, ovdje se samo saberu sva izdanja. */
 (function () {
   var box = document.getElementById("lpCount"), KEY = "buzz-preuzimanja", n = 0;
   function show(x) {
@@ -156,7 +156,7 @@
       .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
       .then(function (list) {
         var sum = 0;
-        list.forEach(function (rel) { rel.assets.forEach(function (a) { if (a.name === "BuzzLauncher.zip") sum += a.download_count; }); });
+        list.forEach(function (rel) { rel.assets.forEach(function (a) { if (/^BuzzLauncher\.(exe|zip)$/.test(a.name)) sum += a.download_count; }); });
         show(sum); save();
       }).catch(function () {});
   }
