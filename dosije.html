@@ -152,8 +152,9 @@
       var tr = document.createElement("tr");
       var first = cell(tr, it.player, "dp-player dp-first");
       var b = document.createElement("span");
-      b.className = "dp-badge " + (["ban", "mute", "kick", "warn"].indexOf(it.type) >= 0 ? it.type : "");
-      b.textContent = it.type;
+      var bans = { ipban: "ip ban", hwban: "hardware ban" };
+      b.className = "dp-badge " + (bans[it.type] ? "ban" : ["ban", "mute", "kick", "warn"].indexOf(it.type) >= 0 ? it.type : "");
+      b.textContent = bans[it.type] || it.type;
       first.appendChild(b);
       cell(tr, it.server, "", "Server");
       cell(tr, it.admin, "", "Admin");
