@@ -140,30 +140,20 @@
 
 <script src="script.js"></script>
 <script>
-/* Broj preuzimanja: GitHub broji svako skidanje launchera iz izdanja, ovdje se samo saberu sva izdanja. */
+/* Broj preuzimanja: nas brojac klikova na dugme, jedna osoba se broji jednom (GitHubov broj dizu automatski programi). */
 (function () {
-  var box = document.getElementById("lpCount"), KEY = "buzz-preuzimanja", n = 0;
-  function show(x) {
-    n = x;
-    if (n < 1) return;
+  var box = document.getElementById("lpCount"), API = "https://api.buzdovanicraft.com/launcher/skidanja";
+  function show(d) {
+    var n = d && d.n;
+    if (!(n > 0)) return;
     box.querySelector("b").textContent = String(n).replace(/\B(?=(\d{3})+$)/g, ".");
     box.querySelector("span").textContent = n % 10 === 1 && n % 100 !== 11 ? "preuzimanje" : "preuzimanja";
     box.hidden = false;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} }
-  var old = null;
-  try { old = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (old) show(old.n);
-  if (!old || Date.now() - old.t > 600000) {
-    fetch("https://api.github.com/repos/RIkle98/BuzdovaniCraft/releases?per_page=100")
-      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
-      .then(function (list) {
-        var sum = 0;
-        list.forEach(function (rel) { rel.assets.forEach(function (a) { if (/^BuzzLauncher\.(exe|zip)$/.test(a.name)) sum += a.download_count; }); });
-        show(sum); save();
-      }).catch(function () {});
-  }
-  document.getElementById("lpDl").addEventListener("click", function () { show(n + 1); save(); });
+  function ask(o) { fetch(API, o).then(function (r) { return r.json(); }).then(show).catch(function () {}); }
+  ask();
+  document.getElementById("lpDl").addEventListener("click", function () { ask({ method: "POST", keepalive: true }); });
+  try { localStorage.removeItem("buzz-preuzimanja"); } catch (e) {}
 })();
 </script>
 <script>
