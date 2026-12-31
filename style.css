@@ -300,7 +300,6 @@ footer { text-align: center; padding: 40px 20px 50px; color: var(--muted); font-
 .vote-left .sha-line, .vote-left .sha-line * { -webkit-user-select: none; user-select: none; }
 
 /* Pocetna: launcher dugme i serveri */
-.hero { min-height: 84vh; min-height: 84svh; }
 .hero-dl { display: inline-block; margin-top: 18px; padding: 12px 26px; font-size: 17px; font-weight: 600; color: var(--text); background: rgba(20,17,15,.55); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: 999px; transition: border-color .3s ease, color .3s ease; }
 .hero-dl:hover { border-color: var(--ember); color: var(--ember); }
 .srv { max-width: 1240px; margin: 0 auto; padding: 72px 40px 96px; }
