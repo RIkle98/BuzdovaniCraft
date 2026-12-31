@@ -32,6 +32,11 @@
   .lp-dl svg { flex: none; }
   .lp-sub { margin-top: 14px; font-size: 15px; color: var(--muted); }
 
+  .lp-count { display: flex; align-items: baseline; gap: 12px; margin-top: 26px; }
+  .lp-count[hidden] { display: none; }
+  .lp-count b { font-family: "DotGothic16", "Pixelify Sans", system-ui, sans-serif; font-weight: 400; font-size: 44px; line-height: 1; color: var(--ember); }
+  .lp-count span { font-size: 17px; color: var(--muted); }
+
   .lp-show { min-width: 0; }
   .lp-main { position: relative; display: block; width: 100%; padding: 0; cursor: zoom-in; background: var(--ink-soft); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 0 0 6px rgba(232,144,58,.05); transition: border-color .3s ease, transform .3s ease; }
   .lp-main:hover { border-color: var(--ember); transform: translateY(-3px); }
@@ -92,11 +97,12 @@
         <span class="lp-tag">Besplatan launcher</span>
         <h1 class="lp-title">Buzz<br><span>Launcher</span></h1>
         <p class="lp-lead">Minecraft launcher kreiran od buzdovana za buzdovana. Jedan mali exe kojeg otvoriš i igraš, a kad izađe nova verzija, ažurira se jednim klikom.</p>
-        <a class="lp-dl" href="launcher/BuzzLauncher.zip" download>
+        <a class="lp-dl" href="https://github.com/RIkle98/BuzdovaniCraft/releases/latest/download/BuzzLauncher.zip" id="lpDl">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
           Skini Buzz Launcher
         </a>
         <p class="lp-sub">Windows 10 i 11 &middot; zip sa jednim exe fajlom</p>
+        <p class="lp-count" id="lpCount" hidden><b></b><span></span></p>
       </div>
 
       <div class="lp-show">
@@ -130,6 +136,33 @@
 </main>
 
 <script src="script.js"></script>
+<script>
+/* Broj preuzimanja: GitHub broji svako skidanje zipa iz izdanja, ovdje se samo saberu sva izdanja. */
+(function () {
+  var box = document.getElementById("lpCount"), KEY = "buzz-preuzimanja", n = 0;
+  function show(x) {
+    n = x;
+    if (n < 1) return;
+    box.querySelector("b").textContent = String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+    box.querySelector("span").textContent = n % 10 === 1 && n % 100 !== 11 ? "preuzimanje" : "preuzimanja";
+    box.hidden = false;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} }
+  var old = null;
+  try { old = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (old) show(old.n);
+  if (!old || Date.now() - old.t > 600000) {
+    fetch("https://api.github.com/repos/RIkle98/BuzdovaniCraft/releases?per_page=100")
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (list) {
+        var sum = 0;
+        list.forEach(function (rel) { rel.assets.forEach(function (a) { if (a.name === "BuzzLauncher.zip") sum += a.download_count; }); });
+        show(sum); save();
+      }).catch(function () {});
+  }
+  document.getElementById("lpDl").addEventListener("click", function () { show(n + 1); save(); });
+})();
+</script>
 <script>
 (function () {
   var IMGS = [
