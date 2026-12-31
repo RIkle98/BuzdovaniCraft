@@ -131,19 +131,19 @@
   </div>
 </main>
 
-<script src="votes-data.js"></script>
 <script>
 (function () {
   var rows = document.getElementById("topRows");
   var total = document.getElementById("voteTotal");
-  function empty() {
+  function empty(text) {
     var d = document.createElement("div");
     d.className = "vp-empty";
-    d.textContent = "Još nema glasova.";
+    d.textContent = text;
     rows.appendChild(d);
   }
-  try {
-    if (typeof VOTES === "undefined" || !VOTES.top || !VOTES.top.length) { empty(); return; }
+  /* Server broji glasove cim stignu, pa je lista uvijek svjeza. */
+  fetch("https://api.buzdovanicraft.com/votes/top").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (VOTES) {
+    if (!VOTES.top.length) { empty("Još nema glasova."); return; }
     total.textContent = VOTES.total;
     var max = 1;
     VOTES.top.forEach(function (p) { if (p.votes > max) max = p.votes; });
@@ -168,7 +168,7 @@
       r.appendChild(vt);
       rows.appendChild(r);
     });
-  } catch (err) {}
+  }).catch(function () { total.textContent = "?"; empty("Lista trenutno nije dostupna, probaj malo kasnije."); });
 })();
 </script>
 <script src="script.js"></script>
